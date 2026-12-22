@@ -201,7 +201,7 @@
   /* Calendar */
   .cal-head {
     display: grid;
-    grid-template-columns: 38px repeat(7, 1fr);
+    grid-template-columns: 38px repeat(7, minmax(0, 1fr));
     gap: 2px;
     margin-bottom: 6px;
     font-size: 12px;
@@ -212,7 +212,7 @@
   .cal-head span { padding: 4px 0; }
   .cal-week {
     display: grid;
-    grid-template-columns: 38px repeat(7, 1fr);
+    grid-template-columns: 38px repeat(7, minmax(0, 1fr));
     gap: 2px;
     margin-bottom: 3px;
   }
@@ -235,6 +235,8 @@
     color: var(--on-key);
   }
   .day-cell {
+    min-width: 0;
+    overflow: hidden;
     min-height: 58px;
     border-radius: 12px;
     padding: 5px 2px 4px;
@@ -589,11 +591,11 @@
   <div class="topbar">
     <div class="month-nav">
       <button class="icon-btn" id="prevBtn" aria-label="이전 달">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="month-title" id="monthTitle">2026년 12월</div>
       <button class="icon-btn" id="nextBtn" aria-label="다음 달">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
     <button class="today-btn" id="todayBtn">오늘</button>
@@ -668,7 +670,7 @@
   <div class="sheet-head">
     <div class="sheet-title" id="sheetTitle">12월 22일 (화)</div>
     <button class="icon-btn" id="closeSheet" style="background:var(--fill)" aria-label="닫기">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
   <div>
